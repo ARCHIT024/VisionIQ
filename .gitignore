@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual env
+venv/
+.venv_VQA/
+
+# Local databases
+*.db
+
+# Firebase / secrets
+firebase_key.json
+.env
+
+# Cache
+.cache/
+
+# Test / local scripts
+test_firestore.py
+
+# static files
+static/
+
+seed_data.py
+
+sample.py

@@ -1,0 +1,21 @@
+
+@app.route("/report")
+@login_required
+def report_latest():
+    user_id = session["user_id"]
+    audits = list_audits(user_id)
+    
+    if not audits:
+        return jsonify({"error": "No audits found. Please create one first."}), 404
+        # Alternatively, could redirect: return redirect(url_for('new_audit_page'))
+    
+    # Assuming list_audits returns sorted by date desc, or we can sort/pick one.
+    # We'll take the first one for "Quick Report"
+    latest_audit = audits[0]
+    audit_id = latest_audit["id"]
+    
+    report_data = generate_report_data(audit_id)
+    if not report_data:
+        return "Error generating report", 500
+        
+    return render_template("report.html", data=report_data)
